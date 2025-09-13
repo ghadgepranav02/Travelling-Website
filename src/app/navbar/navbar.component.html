@@ -1,0 +1,145 @@
+<!-- Top Navbar -->
+<nav class="navbar navbar-expand-lg top-navbar py-2">
+  <div class="container-fluid align-items-center">
+    <a class="navbar-brand" routerLink="">
+      <img class="rotateit" src="../../assets/img/round.png" alt="" height="60" />
+      <img class="stay" src="../../assets/img/kesari-tours.png" alt="" height="60" />
+    </a>
+
+    <form class="d-flex search-form">
+      <input
+        class="form-control me-2 search-input"
+        type="search"
+        placeholder="Search Australia"
+        aria-label="Search"
+      />
+    </form>
+
+    <div class="flex-grow-1 text-center">
+      <span class="custom-text">CUSTOMIZED HOLIDAYS</span>
+    </div>
+
+    <div class="d-flex align-items-center gap-3">
+      <a href="#" class="text-light text-decoration-none">
+        <i class="bi bi-telephone"></i> Contact Us
+      </a>
+
+      <div class="dropdown">
+        <button
+          class="btn btn-outline-light dropdown-toggle"
+          type="button"
+          id="currencyDropdown"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+        >
+          <img src="https://flagcdn.com/in.svg" width="20" alt="INR flag" /> INR
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="currencyDropdown">
+          <li><a class="dropdown-item" href="#">INR</a></li>
+          <li><a class="dropdown-item" href="#">USD</a></li>
+          <li><a class="dropdown-item" href="#">EUR</a></li>
+        </ul>
+      </div>
+
+      <img class="img100" src="../../assets/img/40years.png" alt="" height="90" />
+    </div>
+  </div>
+</nav>
+
+<!-- Bottom Navbar -->
+<nav class="navbar navbar-expand-lg bottom-navbar py-2">
+  <div class="container-fluid justify-content-center">
+    <ul class="navbar-nav mb-2 mb-lg-0">
+
+      <!-- India Mega Menu -->
+      <li class="nav-item dropdown mega-menu india"
+          (mouseenter)="megaMenuOpen = true"
+          (mouseleave)="megaMenuOpen = false">
+        <a class="nav-link dropdown-toggle"
+           href="#"
+           role="button"
+           id="indiaDropdown"
+           [attr.aria-expanded]="megaMenuOpen">
+          India
+        </a>
+
+        <div class="dropdown-menu mega-menu-content"
+             [class.show]="megaMenuOpen"
+             aria-labelledby="indiaDropdown">
+          <div class="mega-left">
+            <ul class="region-list">
+              <li *ngFor="let region of regionKeys"
+                  [class.active]="region === selectedRegion"
+                  (click)="selectRegion(region)">
+                {{ region }}
+              </li>
+            </ul>
+          </div>
+
+          <div class="mega-right">
+            <h6>{{ selectedRegion }} Cities</h6>
+            <div class="city-columns">
+              <div *ngFor="let stateObj of regionCities[selectedRegion]">
+                <strong class="state-name">{{ stateObj.state }}</strong>
+                <ul class="cities-list">
+                  <li *ngFor="let city of stateObj.cities">
+                    <a [routerLink]="['/india', city]" class="city-link">{{ city }}</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- World Mega Menu -->
+      <li class="nav-item dropdown mega-menu world"
+          (mouseenter)="worldMenuOpen = true"
+          (mouseleave)="worldMenuOpen = false">
+        <a class="nav-link dropdown-toggle"
+           href="#"
+           role="button"
+           id="worldDropdown"
+           [attr.aria-expanded]="worldMenuOpen">
+          World
+        </a>
+
+        <div class="dropdown-menu mega-menu-content"
+             [class.show]="worldMenuOpen"
+             aria-labelledby="worldDropdown">
+          <div class="mega-left">
+            <ul class="region-list">
+              <li *ngFor="let continent of continentKeys"
+                  [class.active]="continent === selectedContinent"
+                  (click)="selectContinent(continent)">
+                {{ continent }}
+              </li>
+            </ul>
+          </div>
+
+          <div class="mega-right">
+            <h6>{{ selectedContinent }} Countries & Cities</h6>
+            <div class="city-columns">
+              <div *ngFor="let country of worldContinents[selectedContinent]">
+                <strong class="state-name">{{ country.country }}</strong>
+                <ul class="cities-list">
+                  <li *ngFor="let city of country.cities">
+                    <a [routerLink]="['/world-tour', city]" class="city-link">{{ city }}</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <!-- Other nav items -->
+      <li class="nav-item">
+        <a class="nav-link" href="#">Themed Experience</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Ready To Book</a>
+      </li>
+    </ul>
+  </div>
+</nav>

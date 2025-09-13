@@ -1,0 +1,20 @@
+<div class="heading"><p>Ready-to-Book Tours, specially</p><p> 
+curated for you!</p>
+<p class="lower-heading">Unlock the Globe's Most Frequented Gems.
+</p></div>
+<div class="carousel" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
+  <button class="nav prev" type="button" (click)="prevSlide()">&#10094;</button>
+
+  <div class="carousel-track">
+    <div
+      class="carousel-item"
+      *ngFor="let item of items; let i = index"
+      [ngClass]="positionClass(i)"
+    >
+      <img [src]="item.image" [alt]="item.title" />
+      <p class="title">{{ item.title }}</p>
+    </div>
+  </div>
+
+  <button class="nav next" type="button" (click)="nextSlide()">&#10095;</button>
+</div>

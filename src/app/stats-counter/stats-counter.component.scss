@@ -1,0 +1,51 @@
+.stats-container {
+  background: #232D67;
+  color: #fff;
+  text-align: center;
+  padding: 40px 20px;
+
+  .heading {
+    margin-bottom: 40px;
+
+    p {
+      color: #bbb;
+      font-size: 16px;
+    }
+
+    h2 {
+      font-size: 28px;
+      font-weight: 600;
+      span {
+        color: #ffd60a; // yellow highlight
+      }
+    }
+  }
+
+  .stats-grid {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+
+  .stat-card {
+    flex: 1;
+    min-width: 200px;
+
+    .icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      font-size: 28px;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    p {
+      font-size: 16px;
+      color: #ddd;
+    }
+  }
+}

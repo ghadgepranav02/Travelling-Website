@@ -1,0 +1,23 @@
+
+<div class="stats-container">
+  <div class="heading">
+    <p>We're curating experiences that</p>
+    <h2><span>win hearts</span> and make you <span>Celebrate Life!</span></h2>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card" *ngFor="let stat of stats">
+      <div class="icon">{{ stat.icon }}</div>
+      <h3>{{ stat.current | number }}</h3>
+      <p>{{ stat.label }}</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon">🚀</div>
+      <h3>Our Lakshya</h3>
+      <p>Bharat Ki Sabse Behtareen Travel Company</p>
+    </div>
+  </div>
+</div>
+<br><br><br>
+

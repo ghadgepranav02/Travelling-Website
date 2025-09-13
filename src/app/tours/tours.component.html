@@ -1,0 +1,28 @@
+<div class="tour-header">
+  <h1>{{ slug }} Tour Packages</h1>
+
+
+  <h3>
+    The colorful chaos of cultures to the serene majesty of natural wonders,
+    discover the land of endless possibilities!
+  </h3>
+
+  <p *ngIf="packageData">
+    Explore the city, culture, and natural beauty of
+    {{ packageData.slug | titlecase }} with our specially curated tours!
+  </p>
+  <p>From bustling city streets alive with history to tranquil landscapes that take your breath away, every corner holds a new adventure. Embrace vibrant traditions, savor tantalizing flavors, and create memories that last a lifetime. Journey through a world where every moment sparks wonder and every experience tells a story. Let curiosity guide you, and let the journey transform you.From bustling city streets alive with history to tranquil landscapes that take your breath away, every corner holds a new adventure. Embrace vibrant traditions, savor tantalizing flavors, and create memories that last a lifetime. Journey through a world where every moment sparks wonder and every experience tells a story. Let curiosity guide you, and let the journey transform you.</p>
+<hr>
+</div>
+
+
+<div class="combine">
+  <div class="first">
+    <daddy-tour-filter [filters]="filters" (filterChanged)="filters = $event"></daddy-tour-filter>
+  </div>
+  <div class="second">
+    <daddy-package-list [filters]="filters"></daddy-package-list>
+  </div>
+</div>
+
+

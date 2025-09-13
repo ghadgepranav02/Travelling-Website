@@ -1,0 +1,14 @@
+.tour-page {
+  display: flex;
+  gap: 20px;
+  margin: 20px;
+
+  .left-panel {
+    flex: 1;
+    max-width: 250px; /* Sidebar width */
+  }
+
+  .right-panel {
+    flex: 3;
+  }
+}

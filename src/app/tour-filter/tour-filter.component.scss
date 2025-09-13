@@ -1,0 +1,75 @@
+.filter-container {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  font-family: Arial, sans-serif;
+  width: 280px;
+
+  .filter-header {
+    background: #e50914;
+    color: #fff;
+    border: none;
+    width: 100%;
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px 6px 0 0;
+  }
+
+  .filter-section {
+    border-bottom: 1px solid #eee;
+
+    .filter-title {
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #333;
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .filter-content {
+      padding: 10px 16px;
+      font-size: 13px;
+      color: #444;
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        cursor: pointer;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        margin: 8px 0;
+        accent-color: #e50914;
+      }
+
+      .range {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #777;
+        margin-bottom: 6px;
+      }
+
+      .show-more {
+        margin-top: 8px;
+        border: 1px solid #e50914;
+        background: none;
+        color: #e50914;
+        padding: 4px 8px;
+        font-size: 12px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+    }
+  }
+
+  span.open {
+    transform: rotate(180deg);
+  }
+}

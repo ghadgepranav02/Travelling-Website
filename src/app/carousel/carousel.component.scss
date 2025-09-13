@@ -1,0 +1,131 @@
+/* Tweak these to fit your design */
+:host {
+  --item-width: 260px;
+  --item-height: 320px;
+  --shift: 300px; /* distance from center for side items */
+}
+
+.carousel {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  overflow: hidden;
+
+  /* IMPORTANT: give the container a height so absolutely-positioned slides are visible */
+  height: var(--item-height);
+}
+
+.carousel-track {
+  position: relative;
+  width: 100%;
+  height: 100%; /* occupy the container height */
+}
+
+.carousel-item {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--item-width);
+  height: var(--item-height);
+  transform: translateX(-50%) scale(0.7);
+  opacity: 0;
+  text-align: center;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  will-change: transform, opacity;
+
+  img {
+    width: 100%;
+    height: calc(var(--item-height) - 70px);
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+    display: block;
+  }
+
+  .title {
+    margin-top: 10px;
+    font-weight: 600;
+  }
+}
+
+/* Center (active) */
+.active {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+  z-index: 3;
+}
+
+/* Left */
+.prev-item {
+  opacity: 0.85;
+  transform: translateX(calc(-50% - var(--shift))) scale(0.86);
+  z-index: 2;
+}
+
+/* Right */
+.next-item {
+  opacity: 0.85;
+  transform: translateX(calc(-50% + var(--shift))) scale(0.86);
+  z-index: 2;
+}
+
+/* Everything else (keep off-screen and faded) */
+.hidden {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.7);
+  z-index: 1;
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 5;
+  transition: background 0.25s;
+
+  &:hover { background: rgba(0, 0, 0, 0.75); }
+}
+
+.prev { left: 12px; }
+.next { right: 12px; }
+
+
+.heading{
+    font-size: 34px;
+    font-weight: 900;
+    // display: flex;
+    // justify-content: center;
+    text-align: center;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+   
+    margin:0;
+    padding: 0;
+    p{
+        padding: 0;
+        margin: 0;
+    }
+    .lower-heading{
+        font-size: 20px;
+        opacity: 0.4;
+        font-family:Arial, Helvetica, sans-serif;
+        margin-bottom: 50px;
+        margin-top: 20px;
+    }
+}
+/* Responsive shifts */
+@media (max-width: 992px) {
+  :host { --item-width: 220px; --item-height: 280px; --shift: 260px; }
+}
+@media (max-width: 600px) {
+  :host { --item-width: 200px; --item-height: 250px; --shift: 220px; }
+}

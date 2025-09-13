@@ -1,0 +1,11 @@
+<div class="tour-page">
+  <!-- Left: Filter -->
+  <div class="left-panel">
+    <daddy-tour-filter (filterChanged)="onFilterChange($event)"></daddy-tour-filter>
+  </div>
+
+  <!-- Right: Package List -->
+  <div class="right-panel">
+    <daddy-package-list [filters]="appliedFilters"></daddy-package-list>
+  </div>
+</div>

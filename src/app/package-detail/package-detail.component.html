@@ -1,0 +1,45 @@
+<div *ngIf="pkg; else notFound" class="package-detail-container">
+  <div class="package-card">
+    <div class="package-image">
+      <img [src]="pkg.image" alt="{{ pkg.title }}" />
+      <span class="package-days">{{ pkg.days }}</span>
+    </div>
+
+    <div class="package-content">
+      <h1 class="package-title">{{ pkg.title }}</h1>
+
+      <div class="package-info">
+        <p class="duration"><strong>Duration:</strong> {{ pkg.detailDuration }}</p>
+        <p class="price"><strong>Price:</strong> {{ pkg.detailPrice }}</p>
+      </div>
+
+      <div *ngIf="pkg.highlights?.length" class="package-highlights">
+        <h3>Highlights:</h3>
+        <ul>
+          <li *ngFor="let point of pkg.highlights">✅ {{ point }}</li>
+        </ul>
+      </div>
+
+      <div *ngIf="pkg.inclusions?.length" class="package-inclusions">
+        <h3>Inclusions:</h3>
+        <ul>
+          <li *ngFor="let inc of pkg.inclusions">✔ {{ inc }}</li>
+        </ul>
+      </div>
+
+      <p class="package-description">{{ pkg.description }}</p>
+
+      <div class="package-actions">
+        <a routerLink="/" class="btn btn-back">⬅ Back to Home</a>
+        <button class="btn btn-book">Book Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <div class="not-found">
+    <h2>❌ Sorry, package not found.</h2>
+    <a routerLink="/" class="btn btn-back">⬅ Back to Home</a>
+  </div>
+</ng-template>

@@ -1,0 +1,78 @@
+<div class="map-section">
+  <h1>Every step is a passport stamp to a new adventure</h1>
+  <h2>Your dream vacation is just a map away!</h2>
+
+  <!-- Toggle Switch -->
+  <div class="toggle-container">
+    <span [class.active]="!isInternational">Domestic</span>
+    <label class="switch">
+      <input
+        type="checkbox"
+        [checked]="isInternational"
+        (change)="toggleMode($event)"
+      />
+      <span class="slider"></span>
+    </label>
+    <span [class.active]="isInternational">International</span>
+  </div>
+
+  <!-- Map + Locations -->
+  <div class="map-container">
+    <div class="dootedline"></div>
+
+    <!-- Arrow -->
+    <div
+      class="arrow"
+      [style.top]="arrowPos.top"
+      [style.left]="arrowPos.left"
+    >
+      <img src="/assets/img/arrow.png" alt="Arrow" />
+    </div>
+
+    <div class="continents">
+      <div
+        *ngFor="let loc of currentLocations; let i = index"
+        class="continent"
+        [class.active]="loc.name === selectedLocation.name"
+        (click)="selectLocation(loc, i)"
+      >
+        <img #continentImg [src]="loc.mapImg" alt="{{ loc.name }}" />
+        <p>{{ loc.name }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Packages -->
+  <div class="packages">
+    <div class="package-card" *ngFor="let pkg of selectedPackages">
+      <img [src]="pkg.image" alt="{{ pkg.title }}" />
+      <h4>{{ pkg.title }}</h4>
+      <p>{{ pkg.price }}</p>
+    </div>
+  </div>
+</div>
+
+<!-- Adventure Section -->
+<div class="adventure-container">
+  <h2>Tailored Adventures for Every Explorer</h2>
+  <p>Your dream vacation is just a map away!</p>
+
+  <div class="categories">
+    <div
+      class="category"
+      *ngFor="let cat of categories"
+      [class.active]="cat.name === selectedCategory"
+      (click)="selectCategory(cat.name)"
+    >
+      <i class="icon" [ngClass]="cat.icon"></i>
+      <span>{{ cat.name }}</span>
+    </div>
+  </div>
+
+  <div class="destinations">
+    <div class="destination" *ngFor="let place of filteredPlaces">
+      <img [src]="place.image" [alt]="place.name" />
+      <p>{{ place.name }}</p>
+    </div>
+  </div>
+</div>

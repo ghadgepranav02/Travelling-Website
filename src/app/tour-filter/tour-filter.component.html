@@ -1,0 +1,70 @@
+<div class="filter-container">
+  <button class="filter-header">
+    <span>Sort & Filter</span>
+  </button>
+
+  <!-- Duration -->
+  <div class="filter-section">
+    <div class="filter-title" (click)="toggleSection('duration')">
+      Duration
+      <span [class.open]="isOpen.duration">⌄</span>
+    </div>
+    <div class="filter-content" *ngIf="isOpen.duration">
+      <div class="range">
+        <label>min. {{ minDuration }} days</label>
+        <label class="right">max. {{ maxDuration }} days</label>
+      </div>
+      <input type="range" [(ngModel)]="minDuration" [min]="1" [max]="30" (change)="onDurationChange()" />
+      <input type="range" [(ngModel)]="maxDuration" [min]="1" [max]="30" (change)="onDurationChange()" />
+    </div>
+  </div>
+
+  <!-- Departure Date -->
+  <div class="filter-section">
+    <div class="filter-title" (click)="toggleSection('date')">Departure date
+      <span [class.open]="isOpen.date">⌄</span>
+    </div>
+    <div class="filter-content" *ngIf="isOpen.date">
+      <label *ngFor="let date of departureDates">
+        <input type="checkbox" (change)="onDateChange(date, $event)" /> {{ date }}
+      </label>
+      <button class="show-more">Show more</button>
+    </div>
+  </div>
+
+  <!-- Price -->
+  <div class="filter-section">
+    <div class="filter-title" (click)="toggleSection('price')">Price
+      <span [class.open]="isOpen.price">⌄</span>
+    </div>
+    <div class="filter-content" *ngIf="isOpen.price">
+      <label *ngFor="let range of priceRanges">
+        <input type="radio" name="price" (change)="onPriceChange(range)" /> {{ range }}
+      </label>
+    </div>
+  </div>
+
+  <!-- Indian Tours -->
+  <div class="filter-section">
+    <div class="filter-title" (click)="toggleSection('indian')">Indian Tours
+      <span [class.open]="isOpen.indian">⌄</span>
+    </div>
+    <div class="filter-content" *ngIf="isOpen.indian">
+      <label *ngFor="let tour of indianTours">
+        <input type="checkbox" (change)="onIndianTourChange(tour, $event)" /> {{ tour }}
+      </label>
+    </div>
+  </div>
+
+  <!-- World Tours -->
+  <div class="filter-section">
+    <div class="filter-title" (click)="toggleSection('world')">World Tours
+      <span [class.open]="isOpen.world">⌄</span>
+    </div>
+    <div class="filter-content" *ngIf="isOpen.world">
+      <label *ngFor="let tour of worldTours">
+        <input type="checkbox" (change)="onWorldTourChange(tour, $event)" /> {{ tour }}
+      </label>
+    </div>
+  </div>
+</div>

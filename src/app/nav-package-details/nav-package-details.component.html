@@ -1,0 +1,33 @@
+<div *ngIf="pkg; else notFound" class="package-detail-container">
+  <div class="package-card">
+    <!-- Image Section -->
+    <div class="package-image">
+      <img [src]="pkg.image" alt="{{ pkg.title }}" />
+      <span class="package-days">{{ pkg.days }}</span>
+    </div>
+
+    <!-- Content Section -->
+    <div class="package-content">
+      <h1 class="package-title">{{ pkg.title }}</h1>
+
+      <div class="package-info">
+        <p class="duration"><strong>Duration:</strong> {{ pkg.detailDuration }}</p>
+        <p class="price"><strong>Price:</strong> {{ pkg.detailPrice }}</p>
+      </div>
+
+      <p class="package-description">{{ pkg.description }}</p>
+
+      <div class="package-actions">
+        <a routerLink="/" class="btn btn-back">⬅ Back to Home</a>
+        <button class="btn btn-book">Book Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <div class="not-found">
+    <h2>❌ Sorry, package not found.</h2>
+    <a routerLink="/" class="btn btn-back">⬅ Back to Home</a>
+  </div>
+</ng-template>
